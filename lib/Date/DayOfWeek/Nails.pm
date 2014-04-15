@@ -1,4 +1,4 @@
-# $Header: /home/cvs/date-doomsday/lib/Date/DayOfWeek/Nails.pm,v 1.5 2003/02/02 13:40:38 rbowen Exp $
+# $Header: /cvsroot/date-doomsday/lib/Date/DayOfWeek/Nails.pm,v 1.5 2003/02/02 13:40:38 rbowen Exp $
 
 package Date::DayOfWeek::Nails;
 use Date::DayOfWeek qw();

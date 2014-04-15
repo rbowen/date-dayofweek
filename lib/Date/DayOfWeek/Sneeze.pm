@@ -1,4 +1,4 @@
-# $Header: /home/cvs/date-doomsday/lib/Date/DayOfWeek/Sneeze.pm,v 1.4 2003/02/02 13:40:38 rbowen Exp $
+# $Header: /cvsroot/date-doomsday/lib/Date/DayOfWeek/Sneeze.pm,v 1.4 2003/02/02 13:40:38 rbowen Exp $
 
 package Date::DayOfWeek::Sneeze;
 use Date::DayOfWeek qw();
