@@ -16,7 +16,8 @@ easy to figure out the day of the week for any date.
 You can find out more about doomsday and related calculations at
 http://en.wikipedia.org/wiki/Doomsday_rule
 
-This module is distributed under the same terms as Perl itself.
+This distribution is licensed under the Apache License, Version 2.0. See the
+LICENSE file.
 
-Copyright 2014, Rich Bowen (rbowen@rcbowen.com)
+Copyright 2001-2026 Rich Bowen (rbowen@rcbowen.com)
 

@@ -5,6 +5,7 @@ use ExtUtils::MakeMaker;
 WriteMakefile(
     'NAME'         => 'Date::DayOfWeek',
     'VERSION_FROM' => 'lib/Date/DayOfWeek.pm',    # finds $VERSION
+    'LICENSE'      => 'apache_2_0',
     'PREREQ_PM'    => {
         'Carp'       => 0,
         'Exporter'   => 0,

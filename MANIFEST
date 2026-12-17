@@ -16,3 +16,4 @@ t/04errors.t
 t/05reference.t
 t/06rhymes.t
 t/07hygiene.t
+t/08license.t

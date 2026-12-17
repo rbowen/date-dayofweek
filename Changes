@@ -1,6 +1,14 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.27
+    - License changed from the Artistic License to the Apache License 2.0:
+      LICENSE, a LICENSE section in the POD of every module, README, and
+      LICENSE => apache_2_0 in Makefile.PL. Copyright is 2001-2026 Rich
+      Bowen. Added t/08license.t.
+    - Versions: Date::Doomsday 1.15, Date::DayOfWeek 1.27,
+      Date::DayOfWeek::Birthday 1.43, ::Nails 1.53, ::Sneeze 1.43.
+
 1.26
     - Tests only. t/05reference.t checks dayofweek against Sakamoto's formula
       and a day count (every day 1580 to 2110, and the 1st, 14th and last day
