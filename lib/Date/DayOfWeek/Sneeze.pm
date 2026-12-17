@@ -10,7 +10,7 @@ our ( @ISA, @EXPORT, $VERSION );
 @ISA = qw(Exporter);
 
 @EXPORT = qw( sneeze );
-$VERSION = '1.41';
+$VERSION = '1.42';
 
 =head1 NAME
 
@@ -43,13 +43,7 @@ week.
 =cut    
 
 sub sneeze {
-    my ($day, $month, $year) = @_;
-
-    unless ( $day && $month && $year ) {
-        ( $day, $month, $year ) = ( localtime(time) )[ 3, 4, 5 ];
-        $month++;
-        $year += 1900;
-    }
+    my ($day, $month, $year) = Date::DayOfWeek::_date_or_today( 'sneeze', @_ );
     my $dayofweek = Date::DayOfWeek::dayofweek( $day, $month, $year );
    
     my @days = (

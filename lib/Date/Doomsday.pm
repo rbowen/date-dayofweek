@@ -4,11 +4,12 @@ use strict;
 use warnings;
 our ( @ISA, @EXPORT, $VERSION );
 
+use Carp;
 require Exporter;
 @ISA = qw(Exporter);
 
 @EXPORT = qw( doomsday );
-$VERSION = '1.13';
+$VERSION = '1.14';
 
 =head1 NAME
 
@@ -31,20 +32,33 @@ figure out what day of the week particular events occur in a given year.
 Returns the day of the week (in the range 0..6) of doomsday in the particular
 year given. If no year is specified, the current year is assumed.
 
+The year is an integer. Year 0 and negative years are accepted, using
+astronomical numbering (year 0 is 1 BCE). The Gregorian leap rules are used
+for every year, including those before 1583, when the Gregorian calendar did
+not yet exist; this is the "proleptic Gregorian calendar". Use it for
+dates before the calendar change of the place you care about only with that
+in mind. Earlier versions printed a warning for years before 1583. That
+warning is gone, because the answer was the same.
+
+Anything that is not an integer (including an explicit C<undef>) croaks.
+
 =cut
 
 # sub doomsday {{{
 
 sub doomsday {
-    my $year = shift;
+    croak "doomsday() takes at most one argument, a year" if @_ > 1;
 
-    $year = ( localtime(time) )[5] unless $year;
+    # localtime returns the year minus 1900. The old code forgot to add the
+    # 1900 back, and so answered for the year 126.
+    my $year = @_ ? shift : ( localtime(time) )[5] + 1900;
 
-    if ($year < 1583) {
-        warn "The Gregorian calendar did not come into use until 
-1583. Your date predates the usefulness of this algorithm."
-    }
+    croak "Year must be an integer, not "
+        . ( defined $year ? "'$year'" : 'undef' )
+        unless defined $year && $year =~ /^[-+]?\d+$/;
 
+    # Years before 1583 are in the proleptic Gregorian calendar. See the
+    # documentation. (The old code warned here and returned the same answer.)
     my $century = $year - ( $year % 100 );
 
     my $base = ( 3, 2, 0, 5 )[ ( ($century - 1500)/100 )%4 ];

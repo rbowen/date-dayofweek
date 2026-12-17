@@ -8,7 +8,7 @@ require Exporter;
 @ISA = qw(Exporter);
 
 @EXPORT = qw( birthday );
-$VERSION = '1.41';
+$VERSION = '1.42';
 
 =head1 NAME
 
@@ -56,13 +56,7 @@ And yet another says that ...
 =cut    
 
 sub birthday {
-    my ($day, $month, $year) = @_;
-
-    unless ( $day && $month && $year ) {
-        ( $day, $month, $year ) = ( localtime(time) )[ 3, 4, 5 ];
-        $month++;
-        $year += 1900;
-    }
+    my ($day, $month, $year) = Date::DayOfWeek::_date_or_today( 'birthday', @_ );
     my $dayofweek = Date::DayOfWeek::dayofweek( $day, $month, $year );
    
     my @days = (

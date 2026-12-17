@@ -9,7 +9,7 @@ our ( @ISA, @EXPORT, $VERSION );
 @ISA = qw(Exporter);
 
 @EXPORT = qw( nails );
-$VERSION = '1.51';
+$VERSION = '1.52';
 
 =head1 NAME
 
@@ -45,13 +45,7 @@ it does not say exactly where this rhyme comes from.
 =cut    
 
 sub nails {
-    my ($day, $month, $year) = @_;
-
-    unless ( $day && $month && $year ) {
-        ( $day, $month, $year ) = ( localtime(time) )[ 3, 4, 5 ];
-        $month++;
-        $year += 1900;
-    }
+    my ($day, $month, $year) = Date::DayOfWeek::_date_or_today( 'nails', @_ );
     my $dayofweek = Date::DayOfWeek::dayofweek( $day, $month, $year );
    
     my @days = (

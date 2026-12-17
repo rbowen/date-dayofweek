@@ -2,13 +2,15 @@ package Date::DayOfWeek;
 use Date::Doomsday qw();
 use strict;
 use warnings;
+use Carp;
 
 require Exporter;
-our ( @ISA, @EXPORT, $VERSION );
+our ( @ISA, @EXPORT, @EXPORT_OK, $VERSION );
 @ISA = qw(Exporter);
 
 @EXPORT = qw( dayofweek );
-$VERSION = '1.24';
+@EXPORT_OK = qw( is_leap days_in_month valid_date );
+$VERSION = '1.25';
 
 # Docs {{{
 
@@ -23,8 +25,10 @@ Date::DayOfWeek - Determine the day of the week for any date.
 
 =head1 DESCRIPTION
 
-Calculates the day of the week for any date in the Gregorian calendar
-(1563 and following).
+Calculates the day of the week for any date in the Gregorian calendar.
+Dates before the Gregorian calendar began (1582 in the first countries to
+adopt it) are worked out as if the calendar had always existed. That is
+called the proleptic Gregorian calendar.
 Based on the Doomsday algorithm of John Conway.
 
 =cut
@@ -38,9 +42,16 @@ Based on the Doomsday algorithm of John Conway.
     $dow = dayofweek( 25, 10, 1971 );
     $dow = dayofweek( 4, 7, 1776 );
 
-Returns the day of the week for any date between 1500 and 2699.
+Returns the day of the week for any date in any year (0 and negative years
+included, in the proleptic Gregorian calendar).
 
-Month should be in the range 1..12
+Month should be in the range 1..12. A bad month or year, or a day that is not
+a number, croaks.
+
+The day is not checked against the length of the month. Day 35 of September
+gives the weekday of October 5. L<Date::Passover> relies on that, and
+passes fractional days too (which are truncated). Use C<valid_date> first if
+you want to reject February 30.
 
 The day of week that is returned is an integer in the range 0..6, with 0 =
 sunday, 1 = monday, etc.
@@ -48,7 +59,15 @@ sunday, 1 = monday, etc.
 =cut
 
 sub dayofweek {
+    croak "dayofweek() takes three arguments: day, month, year" if @_ != 3;
     my ($day, $month, $year) = @_;
+
+    croak "Day must be a number, not " . _show($day)
+        unless defined $day && $day =~ /^[-+]?\d+(?:\.\d+)?$/;
+    croak "Month must be an integer from 1 to 12, not " . _show($month)
+        unless defined $month && $month =~ /^\+?\d+$/ && $month >= 1 && $month <= 12;
+    croak "Year must be an integer, not " . _show($year)
+        unless defined $year && $year =~ /^[-+]?\d+$/;
 
     # When is doomsday this year?
     my $doomsday = Date::Doomsday::doomsday( $year );
@@ -56,8 +75,7 @@ sub dayofweek {
     # And when is doomsday this month?
 
     my @base = ( 0, 0, 7, 4, 9, 6, 11, 8, 5, 10, 7, 12 );
-    my $leap = ( $year % 4 == 0 && $year % 100 != 0 ) || $year % 400 == 0;
-    @base[0,1] = $leap ? (32,29) : (31,28);
+    @base[0,1] = is_leap($year) ? (32,29) : (31,28);
 
     # And how far after that are we?
     my $on = $day - $base[$month - 1];
@@ -66,6 +84,54 @@ sub dayofweek {
     # So, the day of the week should be doomsday, plus however far on we are
     return ($doomsday + $on) % 7;
 } # }}}
+
+# Gregorian leap year rule: every 4th year, except every 100th, except
+# every 400th.
+sub is_leap {
+    my $year = shift;
+    return ( ( $year % 4 == 0 && $year % 100 != 0 ) || $year % 400 == 0 ) ? 1 : 0;
+}
+
+sub _show {
+    my $value = shift;
+    return defined $value ? "'$value'" : 'undef';
+}
+
+# Number of days in a month. Used by valid_date and by the rhyme modules.
+sub days_in_month {
+    my ( $month, $year ) = @_;
+    return 29 if $month == 2 && is_leap($year);
+    return ( 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 )[ $month - 1 ];
+}
+
+# True when day/month/year is a real date in the proleptic Gregorian
+# calendar.
+sub valid_date {
+    my ( $day, $month, $year ) = @_;
+    return 0 unless @_ == 3;
+    return 0 unless defined $day && defined $month && defined $year;
+    return 0 unless $day =~ /^\+?\d+$/ && $month =~ /^\+?\d+$/
+        && $year =~ /^[-+]?\d+$/;
+    return 0 if $month < 1 || $month > 12;
+    return 0 if $day < 1 || $day > days_in_month( $month, $year );
+    return 1;
+}
+
+# The three rhyme modules share this: no arguments means today, otherwise
+# a real day, month and year are required.
+sub _date_or_today {
+    my $caller = shift;
+    if ( !@_ ) {
+        my ( $d, $m, $y ) = ( localtime(time) )[ 3, 4, 5 ];
+        return ( $d, $m + 1, $y + 1900 );
+    }
+    croak "$caller() takes a day, month and year, or no arguments for today"
+        if @_ != 3;
+    croak "Not a valid date (day, month, year): "
+        . join( ', ', map { _show($_) } @_ )
+        unless valid_date(@_);
+    return @_;
+}
 
 =head1 AUTHOR
 

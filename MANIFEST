@@ -12,3 +12,4 @@ t/01dayofweek.t
 t/02birthday.t
 Changes
 t/03keywords.t
+t/04errors.t

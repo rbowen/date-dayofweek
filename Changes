@@ -1,6 +1,32 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.25
+    - Bug fix: doomsday() with no argument asked localtime for the year and
+      forgot to add 1900, so it answered for the year 126 (and printed a
+      warning about 1583). It now uses the current year.
+    - Bug fix: doomsday(0) and dayofweek(1, 1, 0) silently used the current
+      year, because the code tested the year for truth. Year 0 is now year 0.
+    - Bad input now croaks with a message instead of returning a made-up
+      answer: a year that is not an integer, a month outside 1..12, a day
+      that is not a number, a missing argument, an explicit undef. Before,
+      dayofweek(1, 13, 2001) died with an array index warning, and
+      dayofweek('x', 1, 2001) returned 0 after a warning.
+    - Years before 1583 no longer print a warning. The answer was already the
+      proleptic Gregorian one, so the warning only got in the way. Years 0
+      and below work, with astronomical numbering (year 0 is 1 BCE). This is
+      documented.
+    - dayofweek() still does not check the day against the length of the
+      month, on purpose: Date::Passover passes day 31 to 35 of September and
+      fractional days. valid_date(), days_in_month() and is_leap() are new
+      and can be exported on request.
+    - birthday(), nails() and sneeze() with no arguments still mean today.
+      With arguments they now require a real date and croak on February 30.
+      Before, a 0 or empty argument quietly turned into today's date.
+    - Added t/04errors.t.
+    - Versions: Date::Doomsday 1.14, Date::DayOfWeek 1.25,
+      Date::DayOfWeek::Birthday 1.42, ::Nails 1.52, ::Sneeze 1.42.
+
 1.24
     - Removed the CVS keywords (Header, Revision, Log) from every module.
       Each module now has a plain $VERSION. The old Log history from
