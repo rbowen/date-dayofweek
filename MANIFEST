@@ -11,3 +11,4 @@ t/00doomsday.t
 t/01dayofweek.t
 t/02birthday.t
 Changes
+t/03keywords.t

@@ -1,16 +1,15 @@
-# $Header: /cvsroot/date-doomsday/lib/Date/DayOfWeek/Nails.pm,v 1.5 2003/02/02 13:40:38 rbowen Exp $
-
 package Date::DayOfWeek::Nails;
 use Date::DayOfWeek qw();
 
 use strict;
+use warnings;
 
 require Exporter;
-use vars qw(@ISA @EXPORT $VERSION);
+our ( @ISA, @EXPORT, $VERSION );
 @ISA = qw(Exporter);
 
 @EXPORT = qw( nails );
-$VERSION = ( qw($Revision: 1.5 $) )[1];
+$VERSION = '1.51';
 
 =head1 NAME
 

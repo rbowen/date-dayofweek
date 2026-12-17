@@ -1,13 +1,14 @@
 package Date::Doomsday;
 
 use strict;
-use vars qw( @ISA @EXPORT $VERSION );
+use warnings;
+our ( @ISA, @EXPORT, $VERSION );
 
 require Exporter;
 @ISA = qw(Exporter);
 
 @EXPORT = qw( doomsday );
-$VERSION = ( qw($Revision: 1.12 $) )[1];
+$VERSION = '1.13';
 
 =head1 NAME
 
@@ -17,10 +18,6 @@ Date::Doomsday - Determine doomsday for a given year
 
   use Date::Doomsday;
   $doomsday = doomsday(1945);
-
-=head1 VERSION
-
-$Revision: 1.12 $
 
 =head1 DESCRIPTION
 

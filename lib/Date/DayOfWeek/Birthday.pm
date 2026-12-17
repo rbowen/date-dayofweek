@@ -1,15 +1,14 @@
-# $Header: /cvsroot/date-doomsday/lib/Date/DayOfWeek/Birthday.pm,v 1.4 2003/02/02 13:40:38 rbowen Exp $
-
 package Date::DayOfWeek::Birthday;
 use Date::DayOfWeek qw();
 
 use strict;
-use vars qw(@ISA @EXPORT $VERSION);
+use warnings;
+our ( @ISA, @EXPORT, $VERSION );
 require Exporter;
 @ISA = qw(Exporter);
 
 @EXPORT = qw( birthday );
-$VERSION = ( qw($Revision: 1.4 $) )[1];
+$VERSION = '1.41';
 
 =head1 NAME
 
@@ -32,7 +31,7 @@ Date::DayOfWeek::Birthday - Monday's child is fair of face ...
      is great, and good, and fair, and gay.
 
 Although our Jewish friends would disagree with the designation of
-Sunday as "the Sabbath day," the above poem puepoerts to describe the
+Sunday as "the Sabbath day," the above poem purports to describe the
 character of an individual based on the day of their birth.
 
 I'm not certain as to the origins of this poem. I'm trying to track

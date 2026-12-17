@@ -1,17 +1,16 @@
-# $Header: /cvsroot/date-doomsday/lib/Date/DayOfWeek/Sneeze.pm,v 1.4 2003/02/02 13:40:38 rbowen Exp $
-
 package Date::DayOfWeek::Sneeze;
 use Date::DayOfWeek qw();
 
 use strict;
+use warnings;
 
 require Exporter;
-use vars qw(@ISA @EXPORT $VERSION);
+our ( @ISA, @EXPORT, $VERSION );
 
 @ISA = qw(Exporter);
 
 @EXPORT = qw( sneeze );
-$VERSION = ( qw($Revision: 1.4 $) )[1];
+$VERSION = '1.41';
 
 =head1 NAME
 
