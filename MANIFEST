@@ -17,3 +17,5 @@ t/05reference.t
 t/06rhymes.t
 t/07hygiene.t
 t/08license.t
+t/09features.t
+bin/dayofweek

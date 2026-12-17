@@ -1,6 +1,21 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.28
+    - New: dayname() gives the weekday name (dayname(25, 10, 1971) is
+      "Monday"; dayname(3) is "Wednesday"). Export it on request.
+    - New: dayofweek(), dayname(), birthday(), nails() and sneeze() accept a
+      DateTime object, or any object with day, month and year methods, in
+      place of the three numbers. DateTime is never loaded by these modules,
+      so it stays optional.
+    - New: bin/dayofweek, a command line script. "dayofweek 25 10 1971" and
+      "dayofweek 1971-10-25" print Monday; --number prints 0 to 6;
+      --doomsday prints the weekday of doomsday; no arguments means today.
+      Installed through EXE_FILES.
+    - Makefile.PL: MIN_PERL_VERSION 5.006, EXE_FILES, test prerequisites.
+    - Added t/09features.t.
+    - Versions: Date::DayOfWeek 1.28. Other modules are unchanged.
+
 1.27
     - License changed from the Artistic License to the Apache License 2.0:
       LICENSE, a LICENSE section in the POD of every module, README, and

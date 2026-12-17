@@ -6,7 +6,7 @@ use Test::More;
 # and is listed in MANIFEST. Every module uses strict and warnings.
 
 open my $mh, '<', 'MANIFEST' or die "Cannot read MANIFEST: $!";
-my %manifest = map { s/\s.*//sr => 1 } grep { /\S/ } <$mh>;
+my %manifest = map { ( /^(\S+)/ ) => 1 } grep { /\S/ } <$mh>;
 close $mh;
 
 my @tests = sort glob 't/*.t';

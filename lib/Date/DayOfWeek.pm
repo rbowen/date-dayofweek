@@ -3,14 +3,15 @@ use Date::Doomsday qw();
 use strict;
 use warnings;
 use Carp;
+use Scalar::Util ();
 
 require Exporter;
 our ( @ISA, @EXPORT, @EXPORT_OK, $VERSION );
 @ISA = qw(Exporter);
 
 @EXPORT = qw( dayofweek );
-@EXPORT_OK = qw( is_leap days_in_month valid_date );
-$VERSION = '1.27';
+@EXPORT_OK = qw( dayname is_leap days_in_month valid_date );
+$VERSION = '1.28';
 
 # Docs {{{
 
@@ -59,6 +60,9 @@ sunday, 1 = monday, etc.
 =cut
 
 sub dayofweek {
+    # A DateTime (or anything else with day, month and year methods) is
+    # fine in place of the three numbers. DateTime is never loaded here.
+    @_ = _from_object(@_) if @_ == 1 && ref $_[0];
     croak "dayofweek() takes three arguments: day, month, year" if @_ != 3;
     my ($day, $month, $year) = @_;
 
@@ -84,6 +88,24 @@ sub dayofweek {
     # So, the day of the week should be doomsday, plus however far on we are
     return ($doomsday + $on) % 7;
 } # }}}
+
+my @NAMES = qw( Sunday Monday Tuesday Wednesday Thursday Friday Saturday );
+
+sub dayname {
+    my $dow = @_ == 1 && !ref $_[0] ? shift : dayofweek(@_);
+    croak "Weekday number must be an integer from 0 to 6, not " . _show($dow)
+        unless defined $dow && $dow =~ /^[0-6]$/;
+    return $NAMES[$dow];
+}
+
+sub _from_object {
+    my $object = shift;
+    croak "Cannot get a date from " . ref($object)
+        . ": it needs day, month and year methods"
+        unless Scalar::Util::blessed($object)
+        && $object->can('day') && $object->can('month') && $object->can('year');
+    return ( $object->day, $object->month, $object->year );
+}
 
 # Gregorian leap year rule: every 4th year, except every 100th, except
 # every 400th.
@@ -121,6 +143,7 @@ sub valid_date {
 # a real day, month and year are required.
 sub _date_or_today {
     my $caller = shift;
+    @_ = _from_object(@_) if @_ == 1 && ref $_[0];
     if ( !@_ ) {
         my ( $d, $m, $y ) = ( localtime(time) )[ 3, 4, 5 ];
         return ( $d, $m + 1, $y + 1900 );
