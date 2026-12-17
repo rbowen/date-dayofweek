@@ -1,0 +1,11 @@
+Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
+Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
+
+1.23
+    - Dropped the Date::Leapyear dependency. The leap year test is one line
+      of Perl.
+    - Makefile.PL: removed MY::postamble. It added a "predist" target that
+      ran cvs2cl to rebuild Changes from the CVS log. The CVS repository is
+      gone, so the target could only fail. Listed the real prerequisites and
+      added repository and bug tracker metadata.
+    - Added this Changes file.

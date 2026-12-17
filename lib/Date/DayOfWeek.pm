@@ -2,7 +2,6 @@
 
 package Date::DayOfWeek;
 use Date::Doomsday qw();
-use Date::Leapyear qw();
 use strict;
 
 require Exporter;
@@ -10,7 +9,7 @@ use vars qw( @ISA @EXPORT $VERSION );
 @ISA = qw(Exporter);
 
 @EXPORT = qw( dayofweek );
-$VERSION = ( qw($Revision: 1.22 $) )[1];
+$VERSION = '1.23';
 
 # Docs {{{
 
@@ -58,7 +57,8 @@ sub dayofweek {
     # And when is doomsday this month?
 
     my @base = ( 0, 0, 7, 4, 9, 6, 11, 8, 5, 10, 7, 12 );
-    @base[0,1] = Date::Leapyear::isleap($year) ? (32,29) : (31,28);
+    my $leap = ( $year % 4 == 0 && $year % 100 != 0 ) || $year % 400 == 0;
+    @base[0,1] = $leap ? (32,29) : (31,28);
 
     # And how far after that are we?
     my $on = $day - $base[$month - 1];
