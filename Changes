@@ -1,6 +1,17 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.26
+    - Tests only. t/05reference.t checks dayofweek against Sakamoto's formula
+      and a day count (every day 1580 to 2110, and the 1st, 14th and last day
+      of every month from year -4000 to 12000), against gmtime for 1902 to
+      2037, and against Python datetime for years 1 to 9999 when python3 is
+      installed. It also checks 1600, 1900, 2000, 2100 and the 1582 calendar
+      change. t/06rhymes.t checks all three rhymes word for word.
+      t/07hygiene.t checks that every test uses strict, warnings and
+      done_testing and is in MANIFEST. The old tests lost no_plan.
+    - Version: Date::DayOfWeek 1.26. Other modules are unchanged.
+
 1.25
     - Bug fix: doomsday() with no argument asked localtime for the year and
       forgot to add 1900, so it answered for the year 126 (and printed a

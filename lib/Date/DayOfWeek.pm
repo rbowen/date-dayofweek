@@ -10,7 +10,7 @@ our ( @ISA, @EXPORT, @EXPORT_OK, $VERSION );
 
 @EXPORT = qw( dayofweek );
 @EXPORT_OK = qw( is_leap days_in_month valid_date );
-$VERSION = '1.25';
+$VERSION = '1.26';
 
 # Docs {{{
 
