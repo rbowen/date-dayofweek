@@ -10,7 +10,7 @@ our ( @ISA, @EXPORT, $VERSION );
 @ISA = qw(Exporter);
 
 @EXPORT = qw( sneeze );
-$VERSION = '1.43';
+$VERSION = '1.44';
 
 =head1 NAME
 
@@ -18,7 +18,7 @@ Date::DayOfWeek::Sneeze - Sneezing on Sunday is bad luck!
 
 =head1 SYNOPSIS
 
-    use Date::DayOfWeek::Sneeze
+    use Date::DayOfWeek::Sneeze;
     $omen = sneeze( 25, 10, 1971 ); # day month year
 
 =head1 DESCRIPTION
@@ -36,11 +36,27 @@ Bet you didn't know that sneezing on Sunday is bad luck. This
 week-rhyme explains the hazards of sneezing on various days of the
 week.
 
-=head1 sneeze 
+=head1 FUNCTIONS
+
+=head2 sneeze
 
     $omen = sneeze( 25, 10, 1971 ); # day month year
+    $omen = sneeze( $datetime );
+    $omen = sneeze();             # today
 
-=cut    
+Takes a day, a month and a year, and returns the text for the day of the week
+that date falls on. It is exported by default. A DateTime object (or any
+object with C<day>, C<month> and C<year> methods) may be given instead of
+the three numbers. With no arguments, the answer is for today.
+
+The rhyme for Sunday has two lines. They are joined with a newline.
+
+The date has to exist, in the Gregorian calendar. A date such as 30 February
+(or 29 February 1900), too many or too few arguments, or a non-numeric part
+makes it croak. Earlier versions quietly used today's date if the day, month
+or year was 0 or empty.
+
+=cut
 
 sub sneeze {
     my ($day, $month, $year) = Date::DayOfWeek::_date_or_today( 'sneeze', @_ );
@@ -65,11 +81,12 @@ sub sneeze {
 
 Rich Bowen ( rbowen@rcbowen.com )
 
-=head1 See Also
+=head1 SEE ALSO
 
-Date::Doomsday
+L<Date::Doomsday>
 
-Date::DayOfWeek
+L<Date::DayOfWeek>, and the other rhymes: L<Date::DayOfWeek::Birthday>,
+L<Date::DayOfWeek::Nails>, L<Date::DayOfWeek::Sneeze>
 
 The Oxford Companion to the Year (Bonnie Blackburn and Leofranc
 Holford-Strevens. Oxford Press.)

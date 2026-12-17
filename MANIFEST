@@ -19,3 +19,4 @@ t/07hygiene.t
 t/08license.t
 t/09features.t
 bin/dayofweek
+t/10synopsis.t

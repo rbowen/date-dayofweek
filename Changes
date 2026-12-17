@@ -1,6 +1,18 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.29
+    - Documentation rewritten: every function, the errors, the pre-1583 and
+      year 0 behavior, SEE ALSO. Dead link to the cmich.edu Doomsday page
+      removed (it now redirects to the university home page). Fixed typos
+      ("tha last day of January", the missing semicolon in the Sneeze
+      SYNOPSIS, Birthday listed twice in SEE ALSO and Sneeze never). Added a
+      short note on how the module computes doomsday.
+    - Added t/10synopsis.t: runs every SYNOPSIS example and podchecker.
+    - POD moved below the code in Date::DayOfWeek and Date::Doomsday.
+    - Versions: Date::Doomsday 1.16, Date::DayOfWeek 1.29,
+      Date::DayOfWeek::Birthday 1.44, ::Nails 1.54, ::Sneeze 1.44.
+
 1.28
     - New: dayname() gives the weekday name (dayname(25, 10, 1971) is
       "Monday"; dayname(3) is "Wednesday"). Export it on request.
