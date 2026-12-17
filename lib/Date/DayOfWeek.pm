@@ -11,7 +11,7 @@ our ( @ISA, @EXPORT, @EXPORT_OK, $VERSION );
 
 @EXPORT = qw( dayofweek );
 @EXPORT_OK = qw( dayname is_leap days_in_month valid_date );
-$VERSION = '1.29';
+$VERSION = '1.30';
 
 # sub dayofweek {{{
 
@@ -266,7 +266,7 @@ L<DateTime>, if you want a full date and time module.
 
 The F<bin/dayofweek> script is installed with this distribution.
 
-The source is at L<https://github.com/rbowen/perl-date-time>.
+The source is at L<https://github.com/rbowen/date-dayofweek>.
 
 =head1 AUTHOR
 

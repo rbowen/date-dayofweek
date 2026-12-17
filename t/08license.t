@@ -26,9 +26,9 @@ for my $file ( sort glob 'lib/Date/*.pm lib/Date/DayOfWeek/*.pm' ) {
 
 like( slurp('Makefile.PL'), qr/'LICENSE'\s*=>\s*'apache_2_0'/,
     'Makefile.PL declares apache_2_0' );
-like( slurp('Makefile.PL'), qr{github\.com/rbowen/perl-date-time\.git},
+like( slurp('Makefile.PL'), qr{github\.com/rbowen/date-dayofweek\.git},
     'Makefile.PL names the git repository' );
-like( slurp('Makefile.PL'), qr{github\.com/rbowen/perl-date-time/issues},
+like( slurp('Makefile.PL'), qr{github\.com/rbowen/date-dayofweek/issues},
     'Makefile.PL names the issue tracker' );
 
 done_testing();

@@ -1,6 +1,10 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.30
+    - The repository and bug tracker links point at the new
+      rbowen/date-dayofweek repository.
+
 1.29
     - Documentation rewritten: every function, the errors, the pre-1583 and
       year 0 behavior, SEE ALSO. Dead link to the cmich.edu Doomsday page

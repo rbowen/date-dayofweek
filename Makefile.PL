@@ -28,11 +28,11 @@ WriteMakefile(
         'resources' => {
             'repository' => {
                 'type' => 'git',
-                'url'  => 'https://github.com/rbowen/perl-date-time.git',
-                'web'  => 'https://github.com/rbowen/perl-date-time',
+                'url'  => 'https://github.com/rbowen/date-dayofweek.git',
+                'web'  => 'https://github.com/rbowen/date-dayofweek',
             },
             'bugtracker' => {
-                'web' => 'https://github.com/rbowen/perl-date-time/issues',
+                'web' => 'https://github.com/rbowen/date-dayofweek/issues',
             },
         },
     },
