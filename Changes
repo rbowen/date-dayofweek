@@ -1,6 +1,11 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.33
+    - bin/dayofweek documentation: how a date is given (including negative
+      years and the single-argument year with --doomsday), an EXIT STATUS
+      section for statuses 0, 1 and 2, SEE ALSO and AUTHOR.
+
 1.32
     - bin/dayofweek: --help, -h and -? print the usage on standard output
       and exit 0. They exited with status 1 and wrote to standard error.
