@@ -1,6 +1,11 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.40
+    - README: a ROADMAP section saying where the roadmap lives on GitHub
+      (milestones as sprints, and the engine, tradition and
+      needs-verification labels).
+
 1.39
     - Added t/16argument-forms.t: a single argument that is not a
       reference, an undefined month or year, month values outside 1 to 12,
