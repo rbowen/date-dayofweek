@@ -8,8 +8,16 @@ use Date::DayOfWeek::Cycle ();
 
 require Exporter;
 our @ISA       = qw(Exporter);
-our @EXPORT_OK = qw( lore_names lore_data validate_lore );
-our $VERSION   = '1.47';
+our @EXPORT_OK = qw( lore traditions tradition_info lore_values cycles
+    lore_names lore_data validate_lore );
+our $VERSION   = '1.49';
+
+# Date::DayOfWeek re-exports lore() and the listing functions; errors
+# should name the caller's line, not a line in Date::DayOfWeek.
+our @CARP_NOT = qw( Date::DayOfWeek );
+
+# Fields traditions() can filter on.
+my %FILTER = map { $_ => 1 } qw( name title summary region era cycle verified full_text notes );
 
 # Top-level keys a tradition file may have. variants, options, splits and
 # conditions are reserved for the extra inputs (issue #55).
@@ -25,19 +33,205 @@ sub lore_names {
 }
 
 sub lore_data {
-    my $name = shift;
-    croak "lore_data() needs a tradition name" unless defined $name;
+    return Storable::dclone( _tradition( shift, 'lore_data' ) );
+}
+
+# The checked data for one tradition, read once and kept. Not a copy:
+# callers must not change it.
+sub _tradition {
+    my ( $name, $function ) = @_;
+    croak "$function() needs a tradition name" unless defined $name;
     croak "Tradition names are lower-case letters, digits and underscores, not '$name'"
         unless $name =~ /^[a-z0-9_]+$/;
-    if ( !$cache{$name} ) {
-        my $path = find_data_files('Lore')->{$name}
-            or croak "No tradition named '$name'. Known: "
-            . ( join( ', ', lore_names() ) || 'none' );
-        my $data = read_data_file($path);
-        validate_lore( $data, $path, $name );
-        $cache{$name} = $data;
+    return $cache{$name} if $cache{$name};
+
+    my $path = find_data_files('Lore')->{$name};
+    if ( !$path ) {
+        my @known = lore_names();
+        my $near  = _closest( $name, @known );
+        croak "No tradition named '$name'. "
+            . ( defined $near ? "Did you mean '$near'?" : 'Known: ' . ( join( ', ', @known ) || 'none' ) );
     }
-    return Storable::dclone( $cache{$name} );
+    my $data = read_data_file($path);
+    validate_lore( $data, $path, $name );
+    return $cache{$name} = $data;
+}
+
+# The known name nearest to $name, if it is near enough to be a typo:
+# at most 2 edits, or a third of the name's length.
+sub _closest {
+    my ( $name, @known ) = @_;
+    my ( $best, $best_d );
+    for my $k (@known) {
+        my $d = _edit_distance( $name, $k );
+        ( $best, $best_d ) = ( $k, $d ) if !defined $best_d || $d < $best_d;
+    }
+    my $limit = length($name) / 3;
+    $limit = 2 if $limit < 2;
+    return defined $best_d && $best_d <= $limit ? $best : undef;
+}
+
+# Levenshtein distance
+sub _edit_distance {
+    my ( $s, $t ) = @_;
+    my @prev = 0 .. length $t;
+    for my $i ( 1 .. length $s ) {
+        my @cur = ($i);
+        for my $j ( 1 .. length $t ) {
+            my $cost = substr( $s, $i - 1, 1 ) eq substr( $t, $j - 1, 1 ) ? 0 : 1;
+            my $best = $prev[$j] + 1;
+            $best = $cur[ $j - 1 ] + 1     if $cur[ $j - 1 ] + 1 < $best;
+            $best = $prev[ $j - 1 ] + $cost if $prev[ $j - 1 ] + $cost < $best;
+            push @cur, $best;
+        }
+        @prev = @cur;
+    }
+    return $prev[-1];
+}
+
+# --- lore() and the listing functions (issue #54) ---
+
+sub lore {
+    my ( $date, $name, $opt ) = _lore_args(@_);
+    if ( !defined $name ) {
+        my %all;
+        for my $n ( lore_names() ) {
+            my ($text) = _lookup( _tradition( $n, 'lore' ), $n, $date, {} );
+            $all{$n} = $text if defined $text;
+        }
+        return \%all;
+    }
+    my @found = _lookup( _tradition( $name, 'lore' ), $name, $date, $opt );
+    return wantarray ? @found : $found[0];
+}
+
+# ( [day, month, year], name or undef, { options } )
+sub _lore_args {
+    my @args = @_;
+    my @date;
+    if ( @args && ref $args[0] ) {
+        @date = Date::DayOfWeek::_from_object( shift @args );
+    }
+    elsif ( @args >= 3 && !grep { !defined || ref || !/^[-+]?\d+$/ } @args[ 0 .. 2 ] ) {
+        @date = splice @args, 0, 3;
+    }
+    elsif ( @args && defined $args[0] && !ref $args[0] && $args[0] =~ /^[-+]?\d/ ) {
+        croak "lore() takes a day, month and year, or a date object, or nothing for today, then a tradition name";
+    }
+    else {
+        my ( $d, $m, $y ) = ( localtime(time) )[ 3, 4, 5 ];
+        @date = ( $d, $m + 1, $y + 1900 );
+    }
+    croak "Not a valid date (day, month, year): " . join( ', ', map { Date::DayOfWeek::_show($_) } @date )
+        unless Date::DayOfWeek::valid_date(@date);
+
+    # A tradition name comes next if what is left is an odd number of
+    # arguments, or if the next one names a tradition.
+    my $name;
+    $name = shift @args
+        if @args % 2
+        || ( @args && defined $args[0] && !ref $args[0] && find_data_files('Lore')->{ $args[0] } );
+    croak "lore() options need a tradition name" if @args && !defined $name;
+    croak "lore() options come in name => value pairs" if @args % 2;
+    return ( \@date, $name, {@args} );
+}
+
+# The row for a date: ( text, extra fields ), or () if there is none.
+sub _lookup {
+    my ( $data, $name, $date, $opt ) = @_;
+    _check_options( $data, $name, $opt );
+    my $position = Date::DayOfWeek::Cycle::cycle_position( $data->{cycle} || 'weekday', @$date );
+    my $row = $data->{rows}{$position};
+    return defined $row ? _flatten($row) : ();
+}
+
+sub _check_options {
+    my ( $data, $name, $opt ) = @_;
+    for my $key ( sort keys %$opt ) {
+        my @has = _option_names($data);
+        croak "Tradition '$name' has no option '$key'. It has: " . ( @has ? join( ', ', @has ) : 'none' );
+    }
+    return;
+}
+
+# The options lore() accepts for a tradition.
+sub _option_names {
+    my $data = shift;
+    return ();
+}
+
+# A row as ( text, extra fields ). A list of lines is joined with spaces
+# and also given as 'lines'.
+sub _flatten {
+    my $row = shift;
+    if ( ref $row eq 'ARRAY' ) {
+        return ( join( ' ', @$row ), lines => [@$row] );
+    }
+    if ( ref $row eq 'HASH' ) {
+        my %extra = %$row;
+        my ( $text, @more ) = _flatten( delete $extra{text} );
+        return ( $text, @more, map { $_ => $extra{$_} } sort keys %extra );
+    }
+    return ($row);
+}
+
+sub traditions {
+    croak "traditions() takes field => value pairs, such as cycle => 'weekday'" if @_ % 2;
+    my %want = @_;
+    for my $field ( sort keys %want ) {
+        croak "traditions() cannot filter on '$field'. It can filter on: " . join( ', ', sort keys %FILTER )
+            unless $FILTER{$field};
+    }
+    return lore_names() unless %want;
+
+    my @names;
+NAME: for my $name ( lore_names() ) {
+        my $info = _info( _tradition( $name, 'traditions' ) );
+        for my $field ( keys %want ) {
+            my ( $have, $want ) = ( $info->{$field}, $want{$field} );
+            next NAME unless defined $have;
+            next NAME unless ref $want eq 'Regexp' ? $have =~ $want : $have eq $want;
+        }
+        push @names, $name;
+    }
+    return @names;
+}
+
+sub tradition_info {
+    return Storable::dclone( _info( _tradition( shift, 'tradition_info' ) ) );
+}
+
+# Everything about a tradition except its rows, with the defaults filled in.
+sub _info {
+    my $data = shift;
+    my %info = %$data;
+    delete $info{rows};
+    $info{cycle}    = 'weekday' unless defined $info{cycle};
+    $info{verified} = $info{verified} ? 1 : 0;
+    $info{options}  = $data->{options} || {};
+    $info{variants} = [ sort keys %{ $data->{variants} || {} } ];
+    $info{splits}   = $data->{splits} || {};
+    $info{conditions} = $data->{conditions} || [];
+    return \%info;
+}
+
+sub lore_values {
+    my $name = shift;
+    my $data = _tradition( $name, 'lore_values' );
+    croak "lore_values() options come in name => value pairs" if @_ % 2;
+    my %opt = @_;
+    _check_options( $data, $name, \%opt );
+    my $cycle = Date::DayOfWeek::Cycle::cycle_info( $data->{cycle} || 'weekday' );
+    my @values;
+    for my $position ( @{ $cycle->{names} } ) {
+        my $row = $data->{rows}{$position};
+        push @values, $position => ( _flatten($row) )[0] if defined $row;
+    }
+    return @values;
+}
+
+sub cycles {
+    return Date::DayOfWeek::Cycle::cycle_names();
 }
 
 sub validate_lore {
@@ -148,20 +342,29 @@ Date::DayOfWeek::Lore - load the weekday traditions from their data files
 
 =head1 SYNOPSIS
 
+    use Date::DayOfWeek::Lore qw( lore traditions tradition_info lore_values cycles );
+
+    print lore( 23, 12, 2026, 'wedding' );   # "Wednesday the best day of all"
+    print lore( $datetime, 'wedding' );      # any date object
+    print lore('wedding');                   # today
+    my $all = lore( 23, 12, 2026 );          # { tradition => text, ... } for that day
+
+    my @names = traditions();                # every tradition, sorted
+    my @ghana = traditions( region => qr/Ghana/ );
+    my $info  = tradition_info('wedding');   # title, region, sources, ...
+    my %rows  = lore_values('wedding');      # monday => "Monday for wealth", ...
+    my @cycle = cycles();                    # 'weekday', and any other cycles
+
     use Date::DayOfWeek::Lore qw( lore_names lore_data validate_lore );
-
-    my @names = lore_names();             # every tradition installed
-    my $data  = lore_data('wedding');     # its data, checked
-    print $data->{rows}{wednesday};       # "Wednesday the best day of all"
-
-    validate_lore( $my_data, 'my.json' ); # croaks if something is wrong
+    my $data = lore_data('wedding');         # the raw data, checked
+    validate_lore( $my_data, 'my.json' );    # croaks if something is wrong
 
 =head1 DESCRIPTION
 
 Every weekday tradition (a rhyme, a set of day names, a list of omens) is a
 JSON data file, not a module. This module finds those files, checks them,
-and hands back their contents. Later versions add C<lore()>, which reads a
-tradition for a date (see the roadmap in the README).
+and reads them for a date with L</lore>. L<Date::DayOfWeek> exports the
+same functions, so C<use Date::DayOfWeek qw(lore)> works too.
 
 The files live in C<Date/DayOfWeek/Lore/> under any directory on C<@INC>
 (see L<Date::DayOfWeek::DataFile>). How to write one is in
@@ -237,6 +440,74 @@ README.
 
 =head1 FUNCTIONS
 
+=head2 lore
+
+    my $text = lore( $day, $month, $year, $name, %options );
+    my $text = lore( $date_object, $name, %options );
+    my $text = lore( $name, %options );        # today
+    my ( $text, %extra ) = lore( $day, $month, $year, $name );
+    my $all  = lore( $day, $month, $year );    # every tradition
+
+What tradition C<$name> says about the date. The date is a day, month and
+year, a date object (read the same way as L<Date::DayOfWeek/dayofweek>
+reads one), or nothing for today.
+
+In scalar context the answer is the text. A row of two or more lines comes
+back joined with spaces. A day the tradition says nothing about gives
+C<undef>.
+
+In list context the answer is the text, then the row's other fields as
+name => value pairs: C<lines> for a row of several lines, and anything else
+the row has (such as C<meaning>). A day with nothing gives an empty list.
+
+    my ( $text, %extra ) = lore( 19, 12, 2026, 'wedding' );
+
+With no name, the answer is a hash reference of every tradition that has
+something to say about the date, name => text.
+
+Options come after the name. Which ones a tradition takes is in
+C<< tradition_info($name)->{options} >>.
+
+=head2 traditions
+
+    my @names = traditions();
+    my @names = traditions( cycle => 'weekday' );
+    my @names = traditions( region => qr/Ghana/, verified => 1 );
+
+The names of the traditions, sorted. With field => value pairs, only the
+traditions where every field matches: a string matches exactly, a C<qr//>
+matches as a regular expression. The fields are C<name>, C<title>,
+C<summary>, C<region>, C<era>, C<cycle> (C<weekday> if the file does not
+say), C<verified> (1 or 0), C<full_text> and C<notes>. A tradition without
+the field does not match.
+
+=head2 tradition_info
+
+    my $info = tradition_info('wedding');
+    print $info->{title}, ' (', $info->{region}, ")\n";
+
+Everything about a tradition except its rows, as a hash reference: C<name>,
+C<title>, C<cycle> and C<sources> always, C<verified> as 1 or 0, any of
+C<summary>, C<region>, C<era>, C<full_text> and C<notes> the file has, and
+C<options>, C<variants> (a list of names), C<splits> and C<conditions>,
+which are empty when the tradition has none. It is a copy.
+
+=head2 lore_values
+
+    my @pairs = lore_values('wedding');
+    my %rows  = lore_values('wedding');
+
+Every row of the tradition, as position => text pairs in cycle order
+(C<sunday> first, for the weekday cycle). Positions with no row are left
+out. Takes the same options as L</lore>.
+
+=head2 cycles
+
+    my @cycles = cycles();
+
+The names of every cycle, sorted: C<weekday> and any cycle files installed.
+The same as L<Date::DayOfWeek::Cycle/cycle_names>.
+
 =head2 lore_names
 
     my @names = lore_names();
@@ -269,10 +540,37 @@ C<$expected_name>, the C<name> inside must match it.
 
 =item Tradition names are lower-case letters, digits and underscores, not '...'
 
+=item No tradition named '...'. Did you mean '...'?
+
 =item No tradition named '...'. Known: ...
 
-No data file of that name was found on C<@INC>. The message lists the names
-that were found.
+No data file of that name was found on C<@INC>. If a known name is close
+(a typo away), the message suggests it; otherwise it lists the names that
+were found.
+
+=item lore() takes a day, month and year, or a date object, or nothing for today, then a tradition name
+
+=item Not a valid date (day, month, year): ...
+
+=item Cannot get a date from ...
+
+See L<Date::DayOfWeek/ERRORS>.
+
+=item lore() options come in name => value pairs
+
+=item lore_values() options come in name => value pairs
+
+=item lore() options need a tradition name
+
+=item Tradition '...' has no option '...'. It has: ...
+
+=item tradition_info() needs a tradition name
+
+=item lore_values() needs a tradition name
+
+=item traditions() takes field => value pairs, such as cycle => 'weekday'
+
+=item traditions() cannot filter on '...'. It can filter on: ...
 
 =item Lore file ...: ...
 

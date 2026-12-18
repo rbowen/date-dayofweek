@@ -23,7 +23,9 @@ use Date::DayOfWeek::Lore qw(validate_lore);
 
 TODO: {
     local $TODO = 'Issue #55: extra inputs';
-    todo_skip 'lore() is not written yet', 1 unless Date::DayOfWeek::Lore->can('lore');
+    todo_skip 'extra inputs are not written yet', 1
+        unless Date::DayOfWeek::Lore->can('lore')
+        && eval { Date::DayOfWeek::Lore::tradition_info('test_akan'); 1 };
     Date::DayOfWeek::Lore->import(qw( lore tradition_info lore_values traditions ));
 
     # All six load and validate

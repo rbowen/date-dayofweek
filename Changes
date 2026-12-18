@@ -1,6 +1,19 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.49
+    - Issue #54: lore(), traditions(), tradition_info(), lore_values()
+      and cycles() in Date::DayOfWeek::Lore, also exported on request by
+      Date::DayOfWeek. lore() takes a day, month and year, a date
+      object, or nothing for today, then a tradition name; with no name
+      it returns every tradition with something to say about the day.
+      An unknown name suggests the closest one ("did you mean").
+      traditions() filters on any field, by string or qr//. The TODO
+      tests from 1.48 for #54 now pass. One expectation was wrong: 23
+      December 2026 is a wage day on the test cycle, so the
+      every-tradition test uses 24 December. Date::DayOfWeek::Lore is
+      1.49.
+
 1.48
     - Sprint 3, tests first, in TODO blocks. t/21lore.t for issue #54:
       lore() by date and name, a date object, today, list context, days

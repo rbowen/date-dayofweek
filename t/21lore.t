@@ -20,9 +20,7 @@ use Date::DayOfWeek::Cycle qw(cycle_names);
     sub year  { $_[0][2] }
 }
 
-TODO: {
-    local $TODO = 'Issue #54: lore() and the listing functions';
-    todo_skip 'lore() is not written yet', 1 unless Date::DayOfWeek::Lore->can('lore');
+{
     Date::DayOfWeek::Lore->import(qw( lore traditions tradition_info lore_values cycles ));
 
     # --- lore() with a tradition name ---
@@ -55,8 +53,8 @@ TODO: {
     is( lore( 8, 5, 2008, 'test_market' ), 'Legi line', 'legi, two days after wage' );
 
     # --- lore() with no name: every tradition for the day ---
-    is_deeply( lore( 23, 12, 2026 ), { test_rhyme => 'Wednesday the best day of all' },
-        'lore( d, m, y ): only traditions with something to say' );
+    is_deeply( lore( 24, 12, 2026 ), { test_rhyme => 'Thursday for crosses' },
+        'lore( d, m, y ): only traditions with something to say (24 Dec 2026 is kliwon)' );
     is_deeply( lore( 6, 5, 2008 ), { test_rhyme => 'Tuesday for health', test_market => 'Wage line' },
         'lore( d, m, y ): two traditions' );
     is_deeply( lore( Fake::Date->new( 6, 5, 2008 ) ), lore( 6, 5, 2008 ), 'lore( $date_object )' );

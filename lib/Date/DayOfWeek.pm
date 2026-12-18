@@ -10,13 +10,22 @@ our ( @ISA, @EXPORT, @EXPORT_OK, $VERSION );
 @ISA = qw(Exporter);
 
 @EXPORT = qw( dayofweek );
-@EXPORT_OK = qw( dayname is_leap days_in_month valid_date );
+@EXPORT_OK = qw( dayname is_leap days_in_month valid_date
+    lore traditions tradition_info lore_values cycles );
 
 # The rhyme modules call _date_or_today for their argument checks. Errors
 # should name the line of the user's code, not a line in these modules.
 our @CARP_NOT = qw( Date::DayOfWeek::Birthday Date::DayOfWeek::Nails
-    Date::DayOfWeek::Sneeze );
-$VERSION = '1.48';
+    Date::DayOfWeek::Sneeze Date::DayOfWeek::Lore Date::DayOfWeek::Cycle );
+$VERSION = '1.49';
+
+# lore() and the listing functions live in Date::DayOfWeek::Lore. They are
+# loaded on first use, because Date::DayOfWeek::Lore uses this module.
+sub lore           { require Date::DayOfWeek::Lore; goto &Date::DayOfWeek::Lore::lore }
+sub traditions     { require Date::DayOfWeek::Lore; goto &Date::DayOfWeek::Lore::traditions }
+sub tradition_info { require Date::DayOfWeek::Lore; goto &Date::DayOfWeek::Lore::tradition_info }
+sub lore_values    { require Date::DayOfWeek::Lore; goto &Date::DayOfWeek::Lore::lore_values }
+sub cycles         { require Date::DayOfWeek::Lore; goto &Date::DayOfWeek::Lore::cycles }
 
 # sub dayofweek {{{
 
@@ -238,6 +247,23 @@ if you want to reject February 30.
 
 With a date, returns the English name of the weekday. With a single number
 from 0 to 6, returns the name for that weekday number. Exported on request.
+
+=head2 lore
+
+=head2 traditions
+
+=head2 tradition_info
+
+=head2 lore_values
+
+=head2 cycles
+
+    use Date::DayOfWeek qw( lore traditions tradition_info lore_values cycles );
+    print lore( 23, 12, 2026, 'wedding' );    # "Wednesday the best day of all"
+
+What a weekday tradition says about a date, and which traditions there
+are. These live in L<Date::DayOfWeek::Lore>, which documents them; this
+module exports them on request so that one C<use> line is enough.
 
 =head2 valid_date
 
