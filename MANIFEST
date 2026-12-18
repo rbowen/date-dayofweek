@@ -20,3 +20,4 @@ t/08license.t
 t/09features.t
 bin/dayofweek
 t/10synopsis.t
+t/11script.t

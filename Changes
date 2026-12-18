@@ -1,6 +1,14 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.31
+    - bin/dayofweek: a negative year (dayofweek 1 1 -44, or
+      dayofweek --doomsday -100) was taken for an option and refused with
+      "Unknown option". It is now read as a year. Other unknown options
+      are still refused with exit status 2.
+    - Added t/11script.t: every way of giving a date, every output form,
+      the exit statuses and the messages on standard error.
+
 1.30
     - The repository and bug tracker links point at the new
       rbowen/date-dayofweek repository.

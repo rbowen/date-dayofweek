@@ -7,12 +7,25 @@ use Date::DayOfWeek qw( dayofweek dayname valid_date );
 use Date::Doomsday qw( doomsday );
 
 my ( $number, $doom, $help );
+
+# A negative year such as -44 looks like an option, so unknown words that
+# start with a dash are passed through and checked below.
+Getopt::Long::Configure('pass_through');
 GetOptions(
     'number|n'    => \$number,
     'doomsday|d'  => \$doom,
     'help|h|?'    => \$help,
 ) or pod2usage(2);
 pod2usage(1) if $help;
+
+# What is left is a date. Only a negative year or an ISO date with a
+# negative year may start with a dash.
+for my $arg (@ARGV) {
+    next unless $arg =~ /^-/;
+    next if $arg =~ /^-\d+$/ || $arg =~ /^-\d+-\d{1,2}-\d{1,2}$/;
+    print STDERR "Unknown option: $arg\n";
+    pod2usage(2);
+}
 
 my ( $day, $month, $year );
 if ( $doom && @ARGV == 1 && $ARGV[0] =~ /^[-+]?\d+$/ ) {
