@@ -1,6 +1,16 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.45
+    - Issue #53: cycle arithmetic. New Date::DayOfWeek::Cycle
+      (cycle_position, cycle_names, cycle_info, rd_from_date). A date
+      becomes a Rata Die day number, then a position in a cycle with a
+      length, position names and an anchor date. The seven-day week is the
+      built-in cycle 'weekday' and agrees with dayofweek() for every day of
+      1600-2400. Other cycles are JSON files in Date/DayOfWeek/Cycle/.
+      Traditions may name any cycle; their rows are checked against it.
+      Date::DayOfWeek::Lore is 1.45.
+
 1.44
     - Issue #52: the data file format and loader for weekday traditions.
       New Date::DayOfWeek::Lore (lore_names, lore_data, validate_lore) and

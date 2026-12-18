@@ -14,6 +14,7 @@ my %module = (
     'lib/Date/DayOfWeek/Sneeze.pm'    => 'Date::DayOfWeek::Sneeze',
     'lib/Date/DayOfWeek/DataFile.pm'  => 'Date::DayOfWeek::DataFile',
     'lib/Date/DayOfWeek/Lore.pm'      => 'Date::DayOfWeek::Lore',
+    'lib/Date/DayOfWeek/Cycle.pm'     => 'Date::DayOfWeek::Cycle',
 );
 
 my @sections = ( qw( NAME SYNOPSIS DESCRIPTION FUNCTIONS ERRORS ),

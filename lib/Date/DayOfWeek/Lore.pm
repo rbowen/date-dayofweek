@@ -4,16 +4,12 @@ use warnings;
 use Carp;
 use Storable ();
 use Date::DayOfWeek::DataFile qw( find_data_files read_data_file );
+use Date::DayOfWeek::Cycle ();
 
 require Exporter;
 our @ISA       = qw(Exporter);
 our @EXPORT_OK = qw( lore_names lore_data validate_lore );
-our $VERSION   = '1.44';
-
-# The weekday names a tradition's rows may use. Other cycles come later
-# (issue #53).
-my @WEEKDAYS = qw( sunday monday tuesday wednesday thursday friday saturday );
-my %CYCLE_POSITIONS = ( weekday => [@WEEKDAYS] );
+our $VERSION   = '1.45';
 
 # Top-level keys a tradition file may have. variants, options, splits and
 # conditions are reserved for the extra inputs (issue #55).
@@ -133,9 +129,13 @@ sub _check_row {
     return;
 }
 
+# The position names of a cycle (Date::DayOfWeek::Cycle), or undef if
+# there is no such cycle.
 sub _positions {
     my $cycle = shift;
-    return $CYCLE_POSITIONS{$cycle};
+    return undef unless defined $cycle && $cycle =~ /^[a-z0-9_]+$/;
+    my $info = eval { Date::DayOfWeek::Cycle::cycle_info($cycle) } or return undef;
+    return $info->{names};
 }
 
 1;
@@ -211,7 +211,9 @@ Optional text.
 
 =item cycle
 
-Optional. C<weekday> is the default and, for now, the only cycle.
+Optional. C<weekday> is the default. Any cycle known to
+L<Date::DayOfWeek::Cycle> may be named, and then the row keys are that
+cycle's position names.
 
 =item verified
 

@@ -1,6 +1,7 @@
 lib/Date/Doomsday.pm
 lib/Date/DayOfWeek.pm
 lib/Date/DayOfWeek/Birthday.pm
+lib/Date/DayOfWeek/Cycle.pm
 lib/Date/DayOfWeek/DataFile.pm
 lib/Date/DayOfWeek/Lore.pm
 lib/Date/DayOfWeek/Nails.pm
@@ -34,3 +35,8 @@ t/data/lib/Date/DayOfWeek/Lore/test_broken.json
 t/data/lib/Date/DayOfWeek/Lore/test_misnamed.json
 t/data/lib/Date/DayOfWeek/Lore/test_shapes.json
 t/data/lib/Date/DayOfWeek/Lore/test_wedding.json
+t/19cycle.t
+t/data/lib/Date/DayOfWeek/Cycle/test_bad.json
+t/data/lib/Date/DayOfWeek/Cycle/test_five.json
+t/data/lib/Date/DayOfWeek/Cycle/test_thirteen.json
+t/data/lib/Date/DayOfWeek/Lore/test_market.json
