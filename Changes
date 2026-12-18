@@ -1,6 +1,13 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.34
+    - Documented the edge years -1, 0, 1582, 1752, 1900, 2000, 2100 and
+      9999 (leap flag, doomsday, weekday of 1 January and 31 December), the
+      September 1752 switch in England, and the doomsday of -400, -100 and
+      0. Added t/12edge.t, which checks every value in those tables.
+    - Versions: Date::DayOfWeek 1.34, Date::Doomsday 1.17.
+
 1.33
     - bin/dayofweek documentation: how a date is given (including negative
       years and the single-argument year with --doomsday), an EXIT STATUS

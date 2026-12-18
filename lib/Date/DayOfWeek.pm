@@ -11,7 +11,7 @@ our ( @ISA, @EXPORT, @EXPORT_OK, $VERSION );
 
 @EXPORT = qw( dayofweek );
 @EXPORT_OK = qw( dayname is_leap days_in_month valid_date );
-$VERSION = '1.33';
+$VERSION = '1.34';
 
 # sub dayofweek {{{
 
@@ -250,6 +250,30 @@ does not exist in the Gregorian calendar) is a Thursday. Earlier versions of
 this module said they worked from 1563, or from 1500 to 2699, and printed a
 warning for years before 1583. The answers were never different for the
 other years, so the warning is gone.
+
+England and its colonies went from the Julian to the Gregorian calendar in
+September 1752. The day after 2 September 1752 (Julian) was 14 September
+1752. This module does not know about that. C<dayofweek( 2, 9, 1752 )> is
+Saturday and C<dayofweek( 14, 9, 1752 )> is Thursday, which are the weekdays
+of those dates in the proleptic Gregorian calendar, and 3 September 1752 is
+a Sunday, although no one in England lived through it.
+
+These years are tested one by one. The columns are the leap year flag, the
+weekday of doomsday (see L<Date::Doomsday>), and the weekday of 1 January
+and 31 December:
+
+    Year   Leap   Doomsday    1 January   31 December
+    -1     0      Sunday      Friday      Friday
+    0      1      Tuesday     Saturday    Sunday
+    1582   0      Sunday      Friday      Friday
+    1752   1      Tuesday     Saturday    Sunday
+    1900   0      Wednesday   Monday      Monday
+    2000   1      Tuesday     Saturday    Sunday
+    2100   0      Sunday      Friday      Friday
+    9999   0      Sunday      Friday      Friday
+
+Years above 9999 work as well; the tests compare years up to 12000 with two
+independent calculations.
 
 =head1 SEE ALSO
 
