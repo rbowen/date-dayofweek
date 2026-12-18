@@ -1,6 +1,8 @@
 lib/Date/Doomsday.pm
 lib/Date/DayOfWeek.pm
 lib/Date/DayOfWeek/Birthday.pm
+lib/Date/DayOfWeek/DataFile.pm
+lib/Date/DayOfWeek/Lore.pm
 lib/Date/DayOfWeek/Nails.pm
 lib/Date/DayOfWeek/Sneeze.pm
 MANIFEST
@@ -27,3 +29,8 @@ t/14errors-documented.t
 t/15pod-sections.t
 t/16argument-forms.t
 t/17date-objects.t
+t/18lore-loader.t
+t/data/lib/Date/DayOfWeek/Lore/test_broken.json
+t/data/lib/Date/DayOfWeek/Lore/test_misnamed.json
+t/data/lib/Date/DayOfWeek/Lore/test_shapes.json
+t/data/lib/Date/DayOfWeek/Lore/test_wedding.json

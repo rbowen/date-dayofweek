@@ -1,6 +1,15 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.44
+    - Issue #52: the data file format and loader for weekday traditions.
+      New Date::DayOfWeek::Lore (lore_names, lore_data, validate_lore) and
+      Date::DayOfWeek::DataFile (find_data_files, read_data_file). A
+      tradition is a JSON file in Date/DayOfWeek/Lore/ on @INC; every file
+      is checked when it is loaded, and a misspelled key is an error. No
+      traditions ship yet: test data is in t/data/.
+    - Needs Perl 5.14 or later (JSON::PP is in core from 5.14).
+
 1.43
     - README: the 2.x series will use three digits after the dot (2.000,
       2.001, ...), so every release sorts after the one before it on CPAN.
