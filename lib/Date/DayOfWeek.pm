@@ -16,7 +16,7 @@ our ( @ISA, @EXPORT, @EXPORT_OK, $VERSION );
 # should name the line of the user's code, not a line in these modules.
 our @CARP_NOT = qw( Date::DayOfWeek::Birthday Date::DayOfWeek::Nails
     Date::DayOfWeek::Sneeze );
-$VERSION = '1.46';
+$VERSION = '1.47';
 
 # sub dayofweek {{{
 

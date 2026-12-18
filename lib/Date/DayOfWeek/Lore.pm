@@ -9,7 +9,7 @@ use Date::DayOfWeek::Cycle ();
 require Exporter;
 our @ISA       = qw(Exporter);
 our @EXPORT_OK = qw( lore_names lore_data validate_lore );
-our $VERSION   = '1.45';
+our $VERSION   = '1.47';
 
 # Top-level keys a tradition file may have. variants, options, splits and
 # conditions are reserved for the extra inputs (issue #55).
@@ -228,6 +228,12 @@ female names, a Wednesday split at a given hour, rules such as "Tuesday the
 =back
 
 Any other key is an error, so a misspelled key is caught.
+
+=head2 Traditions in this distribution
+
+None yet. The first ones (Birthday, Nails and Sneeze, as data files) come
+in version 2.000. The planned traditions are listed on the roadmap; see the
+README.
 
 =head1 FUNCTIONS
 

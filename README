@@ -59,6 +59,11 @@ Each ticket lists the tickets it is blocked by. Suggestions for more
 traditions, and better sources for the ones already there, are welcome as
 new issues.
 
+How to add a tradition is in Date::DayOfWeek::Lore::Authoring
+(perldoc Date::DayOfWeek::Lore::Authoring). The work is test-driven: the
+first commit for each ticket adds the tests it must make pass, and the
+code or data comes after.
+
 INSTALLATION
 
     perl Makefile.PL

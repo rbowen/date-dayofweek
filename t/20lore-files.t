@@ -47,8 +47,7 @@ check_tradition( $_, 'test data' ) for qw( test_wedding test_shapes test_market 
 # --- The list of traditions in the POD matches the shipped files ---
 my $lore_pm = File::Spec->catfile( $FindBin::Bin, '..', 'lib', 'Date', 'DayOfWeek', 'Lore.pm' );
 my $lore_pod = do { local ( @ARGV, $/ ) = $lore_pm; <> };
-TODO: {
-    local $TODO = 'issue #60: list of traditions in the Lore POD';
+{
     my ($list) = $lore_pod =~ /^=head2 Traditions in this distribution\n(.*?)^=/ms;
     ok( defined $list, 'Lore POD has a "Traditions in this distribution" list' );
     my @listed = sort( ( $list || '' ) =~ /^=item (?:C<)?([a-z0-9_]+)>?/mg );
@@ -62,8 +61,7 @@ TODO: {
 
 # --- The authoring guide ---
 my $guide = File::Spec->catfile( $FindBin::Bin, '..', 'lib', 'Date', 'DayOfWeek', 'Lore', 'Authoring.pod' );
-TODO: {
-    local $TODO = 'issue #60: authoring guide';
+{
     ok( -f $guide, 'Date::DayOfWeek::Lore::Authoring exists' );
     my $text = -f $guide ? do { local ( @ARGV, $/ ) = $guide; <> } : '';
     for my $section ( 'NAME', 'DESCRIPTION', 'THE FILE', 'ROWS', 'CYCLES', 'SOURCES',
@@ -87,8 +85,7 @@ TODO: {
 
 # --- The per-tradition test template ---
 my $template = File::Spec->catfile( $FindBin::Bin, 'lore', 'TEMPLATE.t' );
-TODO: {
-    local $TODO = 'issue #60: per-tradition test template';
+{
     ok( -f $template, 't/lore/TEMPLATE.t exists' );
     my $text = -f $template ? do { local ( @ARGV, $/ ) = $template; <> } : '';
     like( $text, qr/^use strict;/m,  'template uses strict' );

@@ -4,6 +4,7 @@ lib/Date/DayOfWeek/Birthday.pm
 lib/Date/DayOfWeek/Cycle.pm
 lib/Date/DayOfWeek/DataFile.pm
 lib/Date/DayOfWeek/Lore.pm
+lib/Date/DayOfWeek/Lore/Authoring.pod
 lib/Date/DayOfWeek/Nails.pm
 lib/Date/DayOfWeek/Sneeze.pm
 MANIFEST
@@ -41,3 +42,4 @@ t/data/lib/Date/DayOfWeek/Cycle/test_five.json
 t/data/lib/Date/DayOfWeek/Cycle/test_thirteen.json
 t/data/lib/Date/DayOfWeek/Lore/test_market.json
 t/20lore-files.t
+t/lore/TEMPLATE.t

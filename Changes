@@ -1,6 +1,15 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.47
+    - Issue #60: Date::DayOfWeek::Lore::Authoring, the guide to adding a
+      tradition (file format, rows, cycles, sources and grades, verified
+      wording, scripts and translations, tests, the tests-first order, and
+      the 2.x version numbers). The per-tradition test template is
+      t/lore/TEMPLATE.t. The Lore POD lists the traditions shipped (none
+      yet). The TODO tests from 1.46 now pass for real. Date::DayOfWeek::Lore
+      is 1.47. README points to the guide.
+
 1.46
     - Issue #60, tests first: t/20lore-files.t checks every shipped
       tradition (loads, validates, has a source, every row reachable from
