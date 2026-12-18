@@ -42,7 +42,7 @@ is( dayofweek( '+25', '+10', '+1971' ), 1, 'plus signs are accepted' );
 }
 for my $class (qw( Has::Day Has::DayMonth Has::MonthYear )) {
     eval { dayofweek( $class->new ) };
-    like( $@, qr/^Cannot get a date from \Q$class\E: it needs day, month and year methods at /,
+    like( $@, qr/^Cannot get a date from \Q$class\E: it needs local_rd_values, utc_rd_values, or day, month and year methods at /,
         "dayofweek: $class is not enough" );
     eval { dayname( $class->new ) };
     like( $@, qr/^Cannot get a date from \Q$class\E: /, "dayname: $class is not enough" );

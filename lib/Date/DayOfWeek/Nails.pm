@@ -9,7 +9,7 @@ our ( @ISA, @EXPORT, $VERSION );
 @ISA = qw(Exporter);
 
 @EXPORT = qw( nails );
-$VERSION = '1.56';
+$VERSION = '1.57';
 
 =head1 NAME
 
@@ -101,8 +101,10 @@ not today.
 
 =item Cannot get a date from ...
 
-You passed one argument that is a reference, but not an object with
-C<day>, C<month> and C<year> methods.
+You passed one argument that is a reference, but not a date object: it
+has no C<local_rd_values> or C<utc_rd_values> method (as DateTime and the
+DateTime::Calendar modules have), and not all of C<day>, C<month> and
+C<year>.
 
 =back
 

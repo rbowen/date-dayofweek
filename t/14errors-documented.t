@@ -56,7 +56,7 @@ for my $name ( sort keys %code ) {
 
     # Not an object with day, month and year methods
     eval { $sub->( bless {}, 'No::Methods' ) };
-    like( $@, qr/^Cannot get a date from No::Methods: it needs day, month and year methods at /,
+    like( $@, qr/^Cannot get a date from No::Methods: it needs local_rd_values, utc_rd_values, or day, month and year methods at /,
         "$name: an object without date methods" );
     eval { $sub->( [] ) };
     like( $@, qr/^Cannot get a date from ARRAY: /, "$name: an array reference" );
