@@ -21,11 +21,7 @@ use Date::DayOfWeek::Lore qw(validate_lore);
 # 13 Dec 2026 the second Sunday, 21 Dec 2026 Monday, 13 Jan 2026 Tuesday,
 # 20 Jan 2026 Tuesday, 13 Feb 2026 Friday, 17 Apr 2026 Friday.
 
-TODO: {
-    local $TODO = 'Issue #55: extra inputs';
-    todo_skip 'extra inputs are not written yet', 1
-        unless Date::DayOfWeek::Lore->can('lore')
-        && eval { Date::DayOfWeek::Lore::tradition_info('test_akan'); 1 };
+{
     Date::DayOfWeek::Lore->import(qw( lore tradition_info lore_values traditions ));
 
     # All six load and validate

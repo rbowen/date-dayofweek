@@ -29,6 +29,10 @@ sub check_tradition {
         my @d = Date::DayOfWeek::_gregorian_from_rd( $cycle->{anchor}{rd} + $k );
         $reached{ scalar cycle_position( $cycle->{name}, @d ) } = 1;
     }
+    # A split position's two halves are reached when the position is
+    for my $split ( values %{ $data->{splits} || {} } ) {
+        $reached{ $split->{$_} } = 1 for qw( before after );
+    }
     my @unreached = grep { !$reached{$_} } sort keys %{ $data->{rows} };
     is_deeply( \@unreached, [], "$label: every row of $name is reachable from a date" );
 }

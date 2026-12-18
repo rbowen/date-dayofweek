@@ -67,10 +67,73 @@ For a day that has more than its text, such as a name and its meaning:
 Leave a day out if the tradition says nothing about it. Do not invent a
 line to fill the week.
 
-Other wordings of the same tradition, male and female forms, a day split
-at an hour (the Burmese and Thai Wednesday), and rules such as "Tuesday the
-13th" go in C<variants>, C<options>, C<splits> and C<conditions>. Those are
-being built (issue #55); until then, keep such a tradition's ticket open.
+=head1 EXTRA INPUTS
+
+Some traditions need more than the weekday. All of these are declared in
+the data file; no tradition needs code of its own.
+L<Date::DayOfWeek::Lore/The file format> has the full rules.
+
+=over 4
+
+=item Options: male and female names, birth order, twins
+
+Declare each option and its values, then key the row by the values:
+
+    "options": { "sex": [ "m", "f" ] },
+    "rows": {
+      "friday": { "m": "Kofi", "f": "Afua", "meaning": "fertility" }
+    }
+
+C<lore( ..., 'akan', sex =E<gt> 'f' )> gives C<Afua>. Without C<sex>,
+C<lore()> gives both, C<Kofi / Afua>. A value of one option can hold a row
+keyed by another (twin, then sex). A value may appear in only one option.
+C<hour> and C<variant> are not option names; they have their own keys.
+
+=item Splits: a day divided at an hour
+
+The Burmese and Thai Wednesday:
+
+    "splits": {
+      "wednesday": { "hour": 18, "before": "wednesday_day", "after": "wednesday_night" }
+    },
+    "rows": { "wednesday_day": "...", "wednesday_night": "...", ... }
+
+The split day has no row of its own; its two halves do. C<hour =E<gt> 18>
+or later is C<after>.
+
+=item Conditions: Tuesday the 13th, the last Friday
+
+    "conditions": [
+      { "weekday": "tuesday", "day": 13, "text": "..." },
+      { "weekday": "friday",  "nth": -1, "text": "The last Friday of the month ..." }
+    ]
+
+A condition has a C<weekday> and at least one of C<day>, C<month> and
+C<nth> (1 to 5, or -1 to -5 counting from the end of the month, but not
+with C<day>). Its C<text> is a row, and any other keys are extra fields
+(C<where>, say). On a date that matches, the condition is the answer, even
+when the weekday also has a row. A tradition made only of conditions may
+have empty C<rows>. Conditions work on the weekday cycle only.
+
+=item Variants: other wordings
+
+    "variants": {
+      "baltimore": { "title": "...", "rows": { ... }, "sources": [ ... ] }
+    }
+
+C<lore( ..., variant =E<gt> 'baltimore' )> reads the variant's rows
+instead of the main ones. A variant has its own complete C<rows> (they do
+not fall back to the main rows), and may have its own C<title>,
+C<summary>, C<sources>, C<notes> and C<verified>.
+
+=item Partial coverage
+
+Leave the other days out. C<lore()> gives C<undef> for them.
+
+=back
+
+Moon phases are not supported: they need an astronomical calculation, not
+a calendar rule.
 
 =head1 CYCLES
 

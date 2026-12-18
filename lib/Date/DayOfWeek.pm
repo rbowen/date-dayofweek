@@ -17,7 +17,7 @@ our ( @ISA, @EXPORT, @EXPORT_OK, $VERSION );
 # should name the line of the user's code, not a line in these modules.
 our @CARP_NOT = qw( Date::DayOfWeek::Birthday Date::DayOfWeek::Nails
     Date::DayOfWeek::Sneeze Date::DayOfWeek::Lore Date::DayOfWeek::Cycle );
-$VERSION = '1.49';
+$VERSION = '1.50';
 
 # lore() and the listing functions live in Date::DayOfWeek::Lore. They are
 # loaded on first use, because Date::DayOfWeek::Lore uses this module.

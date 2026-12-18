@@ -1,6 +1,22 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.50
+    - Issue #55: extra inputs, all declared in the data file. options
+      (male and female names, twins, birth order; a row keyed by an
+      option's values, nested if needed), splits (a day divided at an
+      hour, such as the Burmese Wednesday), conditions (Tuesday the
+      13th, the last Friday of the month, a day and month), and variants
+      (other wordings, each with complete rows and its own sources).
+      lore( ..., sex => 'f' ), hour => 20, variant => 'baltimore'; left
+      out, every choice comes back, joined with ' / '. The validator
+      checks every new key, and lore() and lore_values() check option
+      values. tradition_info() reports options, variants, splits and
+      conditions. The authoring guide has an EXTRA INPUTS section.
+      t/20lore-files.t counts a split day's halves as reachable. The
+      TODO tests from 1.48 for #55 now pass. Date::DayOfWeek::Lore is
+      1.50.
+
 1.49
     - Issue #54: lore(), traditions(), tradition_info(), lore_values()
       and cycles() in Date::DayOfWeek::Lore, also exported on request by
