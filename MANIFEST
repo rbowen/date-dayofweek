@@ -40,3 +40,4 @@ t/data/lib/Date/DayOfWeek/Cycle/test_bad.json
 t/data/lib/Date/DayOfWeek/Cycle/test_five.json
 t/data/lib/Date/DayOfWeek/Cycle/test_thirteen.json
 t/data/lib/Date/DayOfWeek/Lore/test_market.json
+t/20lore-files.t

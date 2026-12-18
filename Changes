@@ -1,6 +1,13 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.46
+    - Issue #60, tests first: t/20lore-files.t checks every shipped
+      tradition (loads, validates, has a source, every row reachable from
+      a date), and has TODO tests for the authoring guide, the list of
+      traditions in the Lore POD, and the per-tradition test template.
+      From now on each ticket's tests come first, in TODO blocks.
+
 1.45
     - Issue #53: cycle arithmetic. New Date::DayOfWeek::Cycle
       (cycle_position, cycle_names, cycle_info, rd_from_date). A date
