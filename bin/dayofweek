@@ -16,7 +16,7 @@ GetOptions(
     'doomsday|d'  => \$doom,
     'help|h|?'    => \$help,
 ) or pod2usage(2);
-pod2usage(1) if $help;
+pod2usage( -verbose => 1, -exitval => 0 ) if $help;
 
 # What is left is a date. Only a negative year or an ISO date with a
 # negative year may start with a dash.

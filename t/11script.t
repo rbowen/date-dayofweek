@@ -75,6 +75,15 @@ check( [ '-d', 25, 10, 1971 ],      "Sunday\n", '', 0, '-d with DAY MONTH YEAR' 
 check( [ '-d', '1971-10-25' ],      "Sunday\n", '', 0, '-d with an ISO date' );
 check( [ '-d', '-n', '1971-10-25' ], "0\n",     '', 0, '-d -n with an ISO date' );
 
+# --help in each spelling prints the usage and exits 0
+for my $flag ( '--help', '-h', '-?' ) {
+    my ( $out, $err, $status ) = run($flag);
+    is( $status, 0, "$flag: exit status 0" );
+    like( $out . $err, qr/^Usage:|SYNOPSIS/m, "$flag: prints the usage" );
+    like( $out . $err, qr/--number/, "$flag: lists --number" );
+    like( $out . $err, qr/--doomsday/, "$flag: lists --doomsday" );
+}
+
 # Invalid dates: message on standard error, nothing on standard output,
 # exit 1
 check( [ 30, 2, 2001 ], '', qr/^dayofweek: not a valid date: day 30, month 2, year 2001$/, 1,

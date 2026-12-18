@@ -11,7 +11,7 @@ our ( @ISA, @EXPORT, @EXPORT_OK, $VERSION );
 
 @EXPORT = qw( dayofweek );
 @EXPORT_OK = qw( dayname is_leap days_in_month valid_date );
-$VERSION = '1.31';
+$VERSION = '1.32';
 
 # sub dayofweek {{{
 
