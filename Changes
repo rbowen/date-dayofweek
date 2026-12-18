@@ -1,6 +1,12 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.39
+    - Added t/16argument-forms.t: a single argument that is not a
+      reference, an undefined month or year, month values outside 1 to 12,
+      and objects that have only some of the day, month and year methods.
+      No change to the code.
+
 1.38
     - Added t/15pod-sections.t: every module has NAME, SYNOPSIS,
       DESCRIPTION, FUNCTIONS, ERRORS, SEE ALSO, AUTHOR and LICENSE in that
