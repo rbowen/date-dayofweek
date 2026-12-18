@@ -10,7 +10,7 @@ our ( @ISA, @EXPORT, $VERSION );
 @ISA = qw(Exporter);
 
 @EXPORT = qw( sneeze );
-$VERSION = '1.45';
+$VERSION = '1.46';
 
 =head1 NAME
 
@@ -104,10 +104,6 @@ C<day>, C<month> and C<year> methods.
 
 =back
 
-=head1 AUTHOR
-
-Rich Bowen ( rbowen@rcbowen.com )
-
 =head1 SEE ALSO
 
 L<Date::Doomsday>
@@ -117,6 +113,10 @@ L<Date::DayOfWeek::Nails>, L<Date::DayOfWeek::Sneeze>
 
 The Oxford Companion to the Year (Bonnie Blackburn and Leofranc
 Holford-Strevens. Oxford Press.)
+
+=head1 AUTHOR
+
+Rich Bowen ( rbowen@rcbowen.com )
 
 =cut
 
