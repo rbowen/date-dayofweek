@@ -1,6 +1,11 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.43
+    - README: the 2.x series will use three digits after the dot (2.000,
+      2.001, ...), so every release sorts after the one before it on CPAN.
+      Version 2.000 is the planned lore() release.
+
 1.42
     - Fix (issue #62): a date object is now read through local_rd_values
       first, then utc_rd_values, then day, month and year. Before, a

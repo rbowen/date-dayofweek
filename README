@@ -27,11 +27,16 @@ The script dayofweek is installed with the modules:
 
 ROADMAP
 
-Version 2.00 will replace the three rhyme modules with one lore() function
+Version 2.000 will replace the three rhyme modules with one lore() function
 that reads each tradition from a data file, so new traditions need no new
 code. More than fifty weekday traditions from around the world are planned:
 wedding and washing rhymes, Akan day names, Thai day colors, the Javanese
 weton, the Aztec 260-day count, and more.
+
+Version numbers in the 2.x series use three digits after the dot: 2.000,
+2.001, 2.002 and so on. CPAN compares versions as decimal numbers, so this
+keeps every release sorting after the one before it (2.101 would sort below
+2.22).
 
 The roadmap lives on GitHub:
 
