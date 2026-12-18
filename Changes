@@ -1,6 +1,12 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.38
+    - Added t/15pod-sections.t: every module has NAME, SYNOPSIS,
+      DESCRIPTION, FUNCTIONS, ERRORS, SEE ALSO, AUTHOR and LICENSE in that
+      order, every exported function has its own entry, podchecker finds
+      no errors, and bin/dayofweek has its sections.
+
 1.37
     - Date::DayOfWeek::Birthday, ::Nails and ::Sneeze: SEE ALSO now comes
       before AUTHOR, as in Date::DayOfWeek and Date::Doomsday.

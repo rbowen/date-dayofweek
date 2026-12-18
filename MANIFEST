@@ -24,3 +24,4 @@ t/11script.t
 t/12edge.t
 t/13rhyme-errors.t
 t/14errors-documented.t
+t/15pod-sections.t
