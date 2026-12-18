@@ -11,7 +11,12 @@ our ( @ISA, @EXPORT, @EXPORT_OK, $VERSION );
 
 @EXPORT = qw( dayofweek );
 @EXPORT_OK = qw( dayname is_leap days_in_month valid_date );
-$VERSION = '1.34';
+
+# The rhyme modules call _date_or_today for their argument checks. Errors
+# should name the line of the user's code, not a line in these modules.
+our @CARP_NOT = qw( Date::DayOfWeek::Birthday Date::DayOfWeek::Nails
+    Date::DayOfWeek::Sneeze );
+$VERSION = '1.35';
 
 # sub dayofweek {{{
 

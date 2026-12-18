@@ -22,3 +22,4 @@ bin/dayofweek
 t/10synopsis.t
 t/11script.t
 t/12edge.t
+t/13rhyme-errors.t
