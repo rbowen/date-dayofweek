@@ -1,6 +1,18 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.48
+    - Sprint 3, tests first, in TODO blocks. t/21lore.t for issue #54:
+      lore() by date and name, a date object, today, list context, days
+      with no row, another cycle, every tradition for a day, traditions()
+      and its filters, tradition_info(), lore_values(), cycles(), the
+      re-export from Date::DayOfWeek, and the errors (including "did you
+      mean"). t/22extra-inputs.t for issue #55: options (one, and one
+      inside another), an hour split, date conditions (day, day and month,
+      nth weekday of the month), variants, their errors, and the
+      validator. Test-only traditions are in t/data/lore54/ and
+      t/data/lore55/.
+
 1.47
     - Issue #60: Date::DayOfWeek::Lore::Authoring, the guide to adding a
       tradition (file format, rows, cycles, sources and grades, verified

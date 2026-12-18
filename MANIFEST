@@ -43,3 +43,14 @@ t/data/lib/Date/DayOfWeek/Cycle/test_thirteen.json
 t/data/lib/Date/DayOfWeek/Lore/test_market.json
 t/20lore-files.t
 t/lore/TEMPLATE.t
+t/data/lore54/lib/Date/DayOfWeek/Cycle/test_five.json
+t/data/lore54/lib/Date/DayOfWeek/Lore/test_market.json
+t/data/lore54/lib/Date/DayOfWeek/Lore/test_rhyme.json
+t/data/lore55/lib/Date/DayOfWeek/Lore/test_akan.json
+t/data/lore55/lib/Date/DayOfWeek/Lore/test_mahabote.json
+t/data/lore55/lib/Date/DayOfWeek/Lore/test_thirteenth.json
+t/data/lore55/lib/Date/DayOfWeek/Lore/test_twins.json
+t/data/lore55/lib/Date/DayOfWeek/Lore/test_variants.json
+t/data/lore55/lib/Date/DayOfWeek/Lore/test_weather.json
+t/21lore.t
+t/22extra-inputs.t
