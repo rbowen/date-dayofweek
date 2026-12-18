@@ -1,6 +1,9 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.41
+    - README: link the public GitHub Project for the roadmap.
+
 1.40
     - README: a ROADMAP section saying where the roadmap lives on GitHub
       (milestones as sprints, and the engine, tradition and
