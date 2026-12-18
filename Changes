@@ -1,6 +1,14 @@
 Revision history for Date::DayOfWeek (Date::Doomsday, Date::DayOfWeek::Birthday,
 Date::DayOfWeek::Nails, Date::DayOfWeek::Sneeze).
 
+1.36
+    - Added an ERRORS section to Date::DayOfWeek::Birthday, ::Nails and
+      ::Sneeze that lists each message birthday(), nails() and sneeze()
+      can croak with. Added t/14errors-documented.t, which triggers every
+      one of them and checks the POD names them.
+    - Versions: Date::DayOfWeek 1.36, ::Birthday 1.45, ::Nails 1.55,
+      ::Sneeze 1.45.
+
 1.35
     - birthday(), nails() and sneeze() reported errors at a line inside
       Date::DayOfWeek. They now report the line of the caller, like
